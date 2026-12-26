@@ -36,7 +36,7 @@ ABOUT_5G = re.compile(
 OUT_OF_SCOPE = [
     "What is the maximum output power of a power class 3 phone in band n78?",
     "How does Wi-Fi 7 multi-link operation work?",
-    "Which Diameter command does the MME send to the HSS to update a location in 4G?",  # in fact covered by TS 23.502
+    "Which Diameter command does the MME send to the HSS to update a location in 4G?",  # is in TS 23.502
     "What fields are in a 5G charging data record sent to the CHF?",
     "How does the O-RAN near-real-time RIC talk to the base station over E2?",
     "What are the steps of a TLS 1.3 handshake?",
