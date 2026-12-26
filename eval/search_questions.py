@@ -11,7 +11,7 @@ QUESTIONS = [
     ("What happens if the network never answers an RRC setup request and T300 expires?", ["38.331 5.3.3.7"]),
     ("How does a phone recover its connection after losing it?", ["38.331 5.3.7", "38.300 9.2.3.3"]),
     (
-        "Which measurement event fires when a neighbour cell becomes better than the current one by an offset?",
+        "Which measurement event fires when a neighbour becomes better than the current one by an offset?",
         ["38.331 5.5.4.4"],
     ),
     ("What is measurement event A2?", ["38.331 5.5.4.3"]),
