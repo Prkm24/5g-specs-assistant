@@ -1,34 +1,42 @@
 {
   "keyword": {
-    "hit@1": 13,
-    "hit@6": 23,
-    "hit@10": 25,
-    "mrr@10": 0.428,
-    "questions": 40,
-    "ms_per_question": 38
+    "questions": 60,
+    "right_clause_first": 24,
+    "right_clause_in_top_8": 40,
+    "of_first_40": 24,
+    "of_later_20": 16,
+    "seconds_per_question": 0.09
   },
   "meaning": {
-    "hit@1": 23,
-    "hit@6": 33,
-    "hit@10": 35,
-    "mrr@10": 0.683,
-    "questions": 40,
-    "ms_per_question": 101
+    "questions": 60,
+    "right_clause_first": 31,
+    "right_clause_in_top_8": 52,
+    "of_first_40": 35,
+    "of_later_20": 17,
+    "seconds_per_question": 0.05
   },
   "hybrid": {
-    "hit@1": 23,
-    "hit@6": 30,
-    "hit@10": 34,
-    "mrr@10": 0.639,
-    "questions": 40,
-    "ms_per_question": 53
+    "questions": 60,
+    "right_clause_first": 32,
+    "right_clause_in_top_8": 49,
+    "of_first_40": 32,
+    "of_later_20": 17,
+    "seconds_per_question": 0.05
   },
   "hybrid+rerank": {
-    "hit@1": 21,
-    "hit@6": 34,
-    "hit@10": 35,
-    "mrr@10": 0.647,
-    "questions": 40,
-    "ms_per_question": 2318
+    "questions": 60,
+    "right_clause_first": 33,
+    "right_clause_in_top_8": 52,
+    "of_first_40": 35,
+    "of_later_20": 17,
+    "seconds_per_question": 2.25
+  },
+  "hybrid + word list (used by the app)": {
+    "questions": 60,
+    "right_clause_first": 36,
+    "right_clause_in_top_8": 53,
+    "of_first_40": 35,
+    "of_later_20": 18,
+    "seconds_per_question": 0.05
   }
 }
