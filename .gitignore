@@ -1,0 +1,13 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# 3GPP documents and anything built from them (3GPP holds the copyright)
+data/
+
+# Python
+.venv/
+__pycache__/
+*.py[oc]

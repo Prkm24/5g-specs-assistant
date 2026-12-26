@@ -1,0 +1,25 @@
+[project]
+name = "5g-specs-assistant"
+version = "0.1.0"
+description = "Answers 5G questions from the 3GPP specifications, citing the exact clause"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "groq>=1.7.0",
+    "httpx>=0.29.0",
+    "lxml>=6.2.1",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.5",
+    "qdrant-client[fastembed]>=1.21.0",
+    "streamlit>=1.69.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pyzipper>=0.4.0",
+    "ruff>=0.17.8",
+]
