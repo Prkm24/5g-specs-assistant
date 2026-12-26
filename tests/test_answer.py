@@ -13,6 +13,9 @@ CHUNK = Chunk("38.331", "18.0.0", "5.3.7.6", "T311 expiry", "", 0, "Upon T311 ex
 PASSAGES = [Passage(CHUNK, 1.0)]
 
 
+UNCITED = "The phone does something that nobody can check here.\nIt goes idle [1]."
+
+
 def reply(answer, covered=True):
     return json.dumps({"covered": covered, "answer": answer})
 
@@ -38,7 +41,9 @@ def test_good_answer_passes():
     assert (result.covered, result.cited, result.unverified) == (True, [1], [])
 
 
-@pytest.mark.parametrize("bad", [reply("No citation."), reply("Made up [7]."), reply(""), "{"])
+@pytest.mark.parametrize(
+    "bad", [reply("No citation."), reply("Made up [7]."), reply(UNCITED), reply(""), "{"]
+)
 def test_bad_answer_is_sent_back_once(bad):
     client = FakeGroq(bad, reply("Fixed [1]."))
     result = write_answer(client, "q", PASSAGES)
