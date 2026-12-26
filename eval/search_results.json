@@ -1,0 +1,34 @@
+{
+  "keyword": {
+    "hit@1": 13,
+    "hit@6": 23,
+    "hit@10": 25,
+    "mrr@10": 0.428,
+    "questions": 40,
+    "ms_per_question": 38
+  },
+  "meaning": {
+    "hit@1": 23,
+    "hit@6": 33,
+    "hit@10": 35,
+    "mrr@10": 0.683,
+    "questions": 40,
+    "ms_per_question": 101
+  },
+  "hybrid": {
+    "hit@1": 23,
+    "hit@6": 30,
+    "hit@10": 34,
+    "mrr@10": 0.639,
+    "questions": 40,
+    "ms_per_question": 53
+  },
+  "hybrid+rerank": {
+    "hit@1": 21,
+    "hit@6": 34,
+    "hit@10": 35,
+    "mrr@10": 0.647,
+    "questions": 40,
+    "ms_per_question": 2318
+  }
+}
