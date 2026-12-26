@@ -54,12 +54,8 @@ def connect():
 def create_collection(client):
     client.create_collection(
         COLLECTION,
-        vectors_config={
-            "dense": models.VectorParams(size=384, distance=models.Distance.COSINE)
-        },
-        sparse_vectors_config={
-            "keywords": models.SparseVectorParams(modifier=models.Modifier.IDF)
-        },
+        vectors_config={"dense": models.VectorParams(size=384, distance=models.Distance.COSINE)},
+        sparse_vectors_config={"keywords": models.SparseVectorParams(modifier=models.Modifier.IDF)},
     )
 
 
