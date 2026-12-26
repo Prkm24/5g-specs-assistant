@@ -1,5 +1,7 @@
 # 5G specs assistant
 
+**[Try the live demo](https://5g-specs-assistant-ad8hc5qmdnpclaed2ormwn.streamlit.app/)** (it may take a minute to wake up)
+
 Ask a 5G question in everyday words and get a short answer from the 3GPP standards, with the exact clauses
 it came from. If the loaded specs don't cover the question, it says so instead of guessing.
 
