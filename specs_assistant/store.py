@@ -2,6 +2,7 @@
 
 import os
 import uuid
+from collections import Counter
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -12,12 +13,14 @@ from fastembed.rerank.cross_encoder import TextCrossEncoder
 from qdrant_client import QdrantClient, models
 
 from specs_assistant.parse import Chunk
+from specs_assistant.wording import add_spec_terms
 
 ROOT = Path(__file__).resolve().parent.parent
 COLLECTION = "specs_r18"
 DENSE_MODEL = "BAAI/bge-small-en-v1.5"
 SPARSE_MODEL = "Qdrant/bm25"
 RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"
+MAX_PER_CLAUSE = 2  # so one long clause can't fill every slot
 MODES = ("keyword", "meaning", "hybrid", "hybrid+rerank")
 
 
@@ -75,10 +78,22 @@ def to_point(chunk, dense, sparse):
     )
 
 
-def search(client, question, limit=6, mode="hybrid", candidates=30):
+def limit_per_clause(passages, most=MAX_PER_CLAUSE):
+    seen, kept = Counter(), []
+    for passage in passages:
+        key = (passage.chunk.spec, passage.chunk.clause)
+        seen[key] += 1
+        if seen[key] <= most:
+            kept.append(passage)
+    return kept
+
+
+def search(client, question, limit=8, mode="hybrid", candidates=30, spec_terms=True):
     """Return the `limit` best passages for a question."""
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
+    if spec_terms:
+        question = add_spec_terms(question)
     dense = sparse = None
     if mode != "keyword":
         dense = next(iter(dense_model().query_embed(question))).tolist()
@@ -98,12 +113,11 @@ def search(client, question, limit=6, mode="hybrid", candidates=30):
             ],
             "query": models.FusionQuery(fusion=models.Fusion.RRF),
         }
-    fetch = candidates if mode == "hybrid+rerank" else limit
-    points = client.query_points(COLLECTION, limit=fetch, with_payload=True, **query).points
+    points = client.query_points(COLLECTION, limit=candidates, with_payload=True, **query).points
     passages = [Passage(Chunk(**p.payload), p.score) for p in points]
 
     if mode == "hybrid+rerank" and passages:
         scores = rerank_model().rerank(question, [p.chunk.search_text for p in passages])
         passages = [Passage(p.chunk, s) for p, s in zip(passages, scores, strict=True)]
         passages.sort(key=lambda p: p.score, reverse=True)
-    return passages[:limit]
+    return limit_per_clause(passages)[:limit]
