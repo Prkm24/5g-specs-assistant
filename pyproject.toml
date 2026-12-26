@@ -23,3 +23,12 @@ dev = [
     "pyzipper>=0.4.0",
     "ruff>=0.17.8",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
