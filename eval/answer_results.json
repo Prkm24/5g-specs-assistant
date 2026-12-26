@@ -1,0 +1,19 @@
+{
+  "refusal": {
+    "model": "openai/gpt-oss-120b",
+    "covered_questions": 10,
+    "covered_answered": 10,
+    "uncovered_questions": 10,
+    "uncovered_refused": 9,
+    "answers_with_unverified_terms": 0
+  },
+  "teleqna": {
+    "model": "openai/gpt-oss-120b",
+    "questions": 35,
+    "eligible_questions": 275,
+    "right_without_specs": 26,
+    "right_with_specs": 24,
+    "fixed_by_specs": 2,
+    "broken_by_specs": 4
+  }
+}
